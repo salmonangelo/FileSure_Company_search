@@ -51,15 +51,15 @@ export function FilterFacetGroups({
   idPrefix,
   touchComfortable = false,
 }: FilterFacetGroupsProps) {
-  const rowHeightClass = touchComfortable ? "min-h-[44px]" : "min-h-[36px]";
+  const rowHeightClass = touchComfortable ? "min-h-[44px]" : "h-8";
   const showCompanyTypes =
     Boolean(onToggleCompanyType) && facetDefinitions.companyTypes.length > 1;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {facetDefinitions.statuses.length > 0 && (
         <fieldset className="min-w-0">
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-600">
+          <legend className="mb-2 text-xs font-medium text-[#647084]">
             Status
           </legend>
           <div className="space-y-0.5">
@@ -75,43 +75,43 @@ export function FilterFacetGroups({
                 <label
                   key={option.value}
                   htmlFor={inputId}
-                  className={`flex ${rowHeightClass} w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-slate-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#1D4ED8] has-[:focus-visible]:ring-offset-1 ${
-                    checked ? "bg-blue-50/70" : ""
+                  className={`flex ${rowHeightClass} w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2 text-sm transition-colors hover:bg-[#f4f5f7] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#1b365d] has-[:focus-visible]:ring-offset-1 ${
+                    checked ? "bg-[#eef2f7]" : ""
                   }`}
                 >
-                  <span className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex min-w-0 items-center gap-2">
                     <input
                       id={inputId}
                       type="checkbox"
                       checked={checked}
                       onChange={() => onToggleStatus(option.value)}
-                      className="h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-[#1D4ED8] focus-visible:outline-none"
+                      className="h-4 w-4 shrink-0 cursor-pointer rounded border-[rgba(17,24,39,0.2)] accent-[#1b365d] focus-visible:outline-none"
                     />
                     <span
                       aria-hidden="true"
                       className={`h-2 w-2 shrink-0 rounded-full ${
                         STATUS_DOT_CLASS[option.value]
-                      } ${isMuted ? "opacity-45" : ""}`}
+                      } ${isMuted ? "opacity-40" : ""}`}
                     />
                     <span
                       className={`truncate ${
                         checked
-                          ? "font-medium text-slate-900"
+                          ? "font-medium text-[#111827]"
                           : isMuted
-                            ? "text-slate-500"
-                            : "text-slate-700"
+                            ? "text-[#647084]"
+                            : "text-[#4b5565]"
                       }`}
                     >
                       {option.label}
                     </span>
                   </span>
                   <span
-                    className={`shrink-0 text-xs tabular-nums ${
+                    className={`shrink-0 font-mono text-xs tabular-nums ${
                       checked
-                        ? "font-semibold text-[#1E3A5F]"
+                        ? "font-medium text-[#1b365d]"
                         : isMuted
-                          ? "text-slate-500"
-                          : "font-medium text-slate-600"
+                          ? "text-[#647084]"
+                          : "text-[#4b5565]"
                     }`}
                   >
                     {count.toLocaleString("en-IN")}
@@ -124,8 +124,8 @@ export function FilterFacetGroups({
       )}
 
       {facetDefinitions.states.length > 0 && (
-        <fieldset className="min-w-0 border-t border-slate-200 pt-5">
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-600">
+        <fieldset className="min-w-0 border-t border-[rgba(17,24,39,0.08)] pt-4">
+          <legend className="mb-2 text-xs font-medium text-[#647084]">
             State / UT
           </legend>
           <div className="space-y-0.5">
@@ -141,37 +141,37 @@ export function FilterFacetGroups({
                 <label
                   key={option.value}
                   htmlFor={inputId}
-                  className={`flex ${rowHeightClass} w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-slate-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#1D4ED8] has-[:focus-visible]:ring-offset-1 ${
-                    checked ? "bg-blue-50/70" : ""
+                  className={`flex ${rowHeightClass} w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2 text-sm transition-colors hover:bg-[#f4f5f7] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#1b365d] has-[:focus-visible]:ring-offset-1 ${
+                    checked ? "bg-[#eef2f7]" : ""
                   }`}
                 >
-                  <span className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex min-w-0 items-center gap-2">
                     <input
                       id={inputId}
                       type="checkbox"
                       checked={checked}
                       onChange={() => onToggleState(option.value)}
-                      className="h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-[#1D4ED8] focus-visible:outline-none"
+                      className="h-4 w-4 shrink-0 cursor-pointer rounded border-[rgba(17,24,39,0.2)] accent-[#1b365d] focus-visible:outline-none"
                     />
                     <span
                       className={`truncate ${
                         checked
-                          ? "font-medium text-slate-900"
+                          ? "font-medium text-[#111827]"
                           : isMuted
-                            ? "text-slate-500"
-                            : "text-slate-700"
+                            ? "text-[#647084]"
+                            : "text-[#4b5565]"
                       }`}
                     >
                       {option.label}
                     </span>
                   </span>
                   <span
-                    className={`shrink-0 text-xs tabular-nums ${
+                    className={`shrink-0 font-mono text-xs tabular-nums ${
                       checked
-                        ? "font-semibold text-[#1E3A5F]"
+                        ? "font-medium text-[#1b365d]"
                         : isMuted
-                          ? "text-slate-500"
-                          : "font-medium text-slate-600"
+                          ? "text-[#647084]"
+                          : "text-[#4b5565]"
                     }`}
                   >
                     {count.toLocaleString("en-IN")}
@@ -184,9 +184,9 @@ export function FilterFacetGroups({
       )}
 
       {showCompanyTypes && onToggleCompanyType && (
-        <fieldset className="min-w-0 border-t border-slate-200 pt-5">
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-600">
-            Company Type
+        <fieldset className="min-w-0 border-t border-[rgba(17,24,39,0.08)] pt-4">
+          <legend className="mb-2 text-xs font-medium text-[#647084]">
+            Company type
           </legend>
           <div className="space-y-0.5">
             {facetDefinitions.companyTypes.map((option) => {
@@ -201,37 +201,37 @@ export function FilterFacetGroups({
                 <label
                   key={option.value}
                   htmlFor={inputId}
-                  className={`flex ${rowHeightClass} w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-slate-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#1D4ED8] has-[:focus-visible]:ring-offset-1 ${
-                    checked ? "bg-blue-50/70" : ""
+                  className={`flex ${rowHeightClass} w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2 text-sm transition-colors hover:bg-[#f4f5f7] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#1b365d] has-[:focus-visible]:ring-offset-1 ${
+                    checked ? "bg-[#eef2f7]" : ""
                   }`}
                 >
-                  <span className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex min-w-0 items-center gap-2">
                     <input
                       id={inputId}
                       type="checkbox"
                       checked={checked}
                       onChange={() => onToggleCompanyType(option.value)}
-                      className="h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-[#1D4ED8] focus-visible:outline-none"
+                      className="h-4 w-4 shrink-0 cursor-pointer rounded border-[rgba(17,24,39,0.2)] accent-[#1b365d] focus-visible:outline-none"
                     />
                     <span
                       className={`truncate ${
                         checked
-                          ? "font-medium text-slate-900"
+                          ? "font-medium text-[#111827]"
                           : isMuted
-                            ? "text-slate-500"
-                            : "text-slate-700"
+                            ? "text-[#647084]"
+                            : "text-[#4b5565]"
                       }`}
                     >
                       {option.label}
                     </span>
                   </span>
                   <span
-                    className={`shrink-0 text-xs tabular-nums ${
+                    className={`shrink-0 font-mono text-xs tabular-nums ${
                       checked
-                        ? "font-semibold text-[#1E3A5F]"
+                        ? "font-medium text-[#1b365d]"
                         : isMuted
-                          ? "text-slate-500"
-                          : "font-medium text-slate-600"
+                          ? "text-[#647084]"
+                          : "text-[#4b5565]"
                     }`}
                   >
                     {count.toLocaleString("en-IN")}
@@ -275,17 +275,19 @@ export function FilterRail({
     <aside
       aria-label="Company filters"
       aria-busy={isSearching || undefined}
-      className={`sticky top-24 max-h-[calc(100vh-7rem)] w-full overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xs ${className}`}
+      className={`sticky top-24 max-h-[calc(100vh-7rem)] w-full overflow-y-auto rounded-xl border border-[rgba(17,24,39,0.08)] bg-white shadow-[0_1px_2px_rgba(17,24,39,0.04)] ${className}`}
     >
-      <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3.5">
+      <div className="flex items-center justify-between gap-2 border-b border-[rgba(17,24,39,0.08)] px-4 py-3">
         <div className="flex min-w-0 items-center gap-2">
           <SlidersHorizontal
-            className="h-4 w-4 shrink-0 text-[#1E3A5F]"
+            size={16}
+            strokeWidth={1.5}
+            className="shrink-0 text-[#4b5565]"
             aria-hidden="true"
           />
-          <h2 className="text-sm font-semibold text-slate-900">Filters</h2>
+          <h2 className="text-sm font-medium text-[#111827]">Filters</h2>
           {activeCount > 0 && (
-            <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#1E3A5F] px-1.5 text-xs font-semibold tabular-nums text-white">
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded bg-[#1b365d] px-1 font-mono text-xs font-medium tabular-nums text-white">
               {activeCount}
               <span className="sr-only">
                 {" "}
@@ -299,9 +301,9 @@ export function FilterRail({
           <button
             type="button"
             onClick={onClearAll}
-            className="inline-flex min-h-[32px] shrink-0 cursor-pointer items-center gap-1 rounded-md px-2 text-xs font-medium text-[#1D4ED8] transition-colors hover:bg-blue-50 hover:text-[#1E3A5F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-1"
+            className="inline-flex h-7 shrink-0 cursor-pointer items-center gap-1 rounded-md px-2 text-xs font-medium text-[#1b365d] transition-colors hover:bg-[#eef2f7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b365d] focus-visible:ring-offset-1"
           >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <RotateCcw size={14} strokeWidth={1.5} aria-hidden="true" />
             Clear all
           </button>
         )}

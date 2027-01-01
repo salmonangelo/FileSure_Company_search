@@ -57,17 +57,17 @@ export function StatusBadge({
   const Icon = config.icon;
   const sizeClasses =
     size === "sm"
-      ? "px-2 py-0.5 text-[11px] gap-1"
-      : "px-2.5 py-1 text-xs gap-1.5";
-  const iconSize = size === "sm" ? 12 : 13;
+      ? "px-2 py-0.5 text-xs gap-1"
+      : "px-2 py-1 text-xs gap-1.5";
+  const iconSize = 14;
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full border font-medium leading-none ${sizeClasses} ${config.classes} ${className}`}
+      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-md border font-medium leading-none ${sizeClasses} ${config.classes} ${className}`}
     >
       <Icon
         size={iconSize}
-        strokeWidth={2}
+        strokeWidth={1.5}
         className={`shrink-0 ${config.iconClass}`}
         aria-hidden="true"
       />

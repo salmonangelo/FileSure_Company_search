@@ -148,12 +148,12 @@ export function FilterDrawer({
   const activeCount = countActiveFilters(filters);
   const formattedCount = totalCount.toLocaleString("en-IN");
   const primaryLabel = isSearching
-    ? "Updating results…"
+    ? "Updating results"
     : `Show ${formattedCount} ${totalCount === 1 ? "result" : "results"}`;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/45 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#111827]/40"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -166,23 +166,25 @@ export function FilterDrawer({
         aria-modal="true"
         aria-label="Filter companies"
         aria-busy={isSearching || undefined}
-        className="relative flex max-h-[85dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-b-0 border-slate-200 bg-white shadow-2xl"
+        className="relative flex max-h-[85dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-b-0 border-[rgba(17,24,39,0.08)] bg-white shadow-[0_8px_24px_rgba(17,24,39,0.12)]"
       >
-        <div className="flex shrink-0 justify-center pt-2.5" aria-hidden="true">
-          <div className="h-1 w-10 rounded-full bg-slate-300" />
+        <div className="flex shrink-0 justify-center pt-2" aria-hidden="true">
+          <div className="h-1 w-10 rounded-full bg-[rgba(17,24,39,0.16)]" />
         </div>
 
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 sm:px-5">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[rgba(17,24,39,0.08)] px-4 py-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-2">
             <SlidersHorizontal
-              className="h-4 w-4 shrink-0 text-[#1E3A5F]"
+              size={16}
+              strokeWidth={1.5}
+              className="shrink-0 text-[#4b5565]"
               aria-hidden="true"
             />
-            <h2 className="truncate text-base font-semibold text-slate-900">
+            <h2 className="truncate text-base font-medium text-[#111827]">
               Filters
             </h2>
             {activeCount > 0 && (
-              <span className="inline-flex h-5 min-w-[20px] shrink-0 items-center justify-center rounded-full bg-[#1E3A5F] px-1.5 text-xs font-semibold tabular-nums text-white">
+              <span className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded bg-[#1b365d] px-1 font-mono text-xs font-medium tabular-nums text-white">
                 {activeCount}
                 <span className="sr-only">
                   {" "}
@@ -197,9 +199,9 @@ export function FilterDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close filters"
-            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-1"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#4b5565] transition-colors hover:bg-[#eceff2] hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b365d] focus-visible:ring-offset-1"
           >
-            <X className="h-5 w-5" aria-hidden="true" />
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
@@ -216,21 +218,21 @@ export function FilterDrawer({
           />
         </div>
 
-        <div className="flex shrink-0 items-center gap-3 border-t border-slate-200 bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5">
+        <div className="flex shrink-0 items-center gap-3 border-t border-[rgba(17,24,39,0.08)] bg-white px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5">
           <button
             type="button"
             onClick={onClearAll}
             disabled={activeCount === 0}
-            className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-white"
+            className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[rgba(17,24,39,0.14)] bg-white px-4 text-sm font-medium text-[#111827] transition-colors hover:bg-[#eceff2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b365d] focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-white"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            <RotateCcw size={16} strokeWidth={1.5} aria-hidden="true" />
             Reset
           </button>
 
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[44px] min-w-0 flex-1 cursor-pointer items-center justify-center rounded-lg bg-[#1E3A5F] px-4 text-sm font-semibold tabular-nums text-white transition-colors hover:bg-[#172E4C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+            className="inline-flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-lg bg-[#1b365d] px-4 text-sm font-medium tabular-nums text-white transition-colors hover:bg-[#142847] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b365d] focus-visible:ring-offset-2"
           >
             <span className="truncate">{primaryLabel}</span>
           </button>

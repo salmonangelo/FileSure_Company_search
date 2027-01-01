@@ -6,13 +6,19 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, "Liberation Mono", "Courier New", monospace;
 
-  --color-canvas: #f6f8fb;
+  --color-canvas: #f4f5f7;
   --color-surface: #ffffff;
-  --color-ink: #0f172a;
-  --color-ink-muted: #475569;
-  --color-line: #e2e8f0;
-  --color-brand: #1e3a5f;
-  --color-brand-accent: #1d4ed8;
+  --color-raised: #eceff2;
+  --color-ink: #111827;
+  --color-ink-secondary: #4b5565;
+  --color-ink-muted: #647084;
+  --color-line: rgba(17, 24, 39, 0.08);
+  --color-line-strong: rgba(17, 24, 39, 0.14);
+  --color-brand: #1b365d;
+  --color-brand-hover: #142847;
+  --color-brand-soft: #eef2f7;
+
+  --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -44,16 +50,37 @@
   }
 
   :focus-visible {
-    outline: 2px solid #1d4ed8;
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
 }
 
 .search-mark {
-  background-color: #fef3c7;
-  color: #0f172a;
-  border-radius: 3px;
+  background-color: #fef08a;
+  color: var(--color-ink);
+  border-radius: 4px;
   padding-inline: 2px;
-  font-weight: 600;
-  box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.28);
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px rgba(161, 98, 7, 0.2);
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: fade-rise 280ms var(--ease-unslop) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-rise {
+    animation: none;
+  }
 }

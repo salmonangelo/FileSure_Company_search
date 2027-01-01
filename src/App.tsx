@@ -137,11 +137,11 @@ export default function App() {
   return (
     <div
       style={layoutVars}
-      className="min-h-screen bg-[#F6F8FB] text-[#0F172A]"
+      className="min-h-screen bg-[#f4f5f7] text-[#111827]"
     >
       <a
         href="#main-results"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#1E3A5F] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#1b365d] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
       >
         Skip to search results
       </a>
@@ -169,10 +169,10 @@ export default function App() {
 
       <main
         id="main-results"
-        className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6 lg:px-8"
+        className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8"
       >
         <div className="lg:flex lg:items-start lg:gap-6">
-          <div className="hidden lg:block lg:w-72 lg:shrink-0">
+          <div className="hidden lg:block lg:w-[264px] lg:shrink-0">
             {hasFacetDefinitions && response ? (
               <FilterRail
                 facetDefinitions={response.facetDefinitions}
@@ -183,12 +183,12 @@ export default function App() {
                 onToggleCompanyType={toggleCompanyType}
                 onClearAll={clearFilters}
                 isSearching={isSearching}
-                className="lg:top-[calc(var(--search-bar-h,100px)+16px)] lg:max-h-[calc(100vh-var(--search-bar-h,100px)-32px)]"
+                className="lg:top-[calc(var(--search-bar-h,96px)+16px)] lg:max-h-[calc(100vh-var(--search-bar-h,96px)-32px)]"
               />
             ) : (
               <div
                 aria-hidden="true"
-                className="h-96 rounded-xl border border-slate-200 bg-white/70"
+                className="h-96 rounded-xl border border-[rgba(17,24,39,0.08)] bg-white"
               />
             )}
           </div>
@@ -214,9 +214,9 @@ export default function App() {
             )}
 
             {showMetaBar && response && (
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4b5565]">
                 <p className="min-w-0 truncate tabular-nums">
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-medium text-[#111827]">
                     {displayCount.toLocaleString("en-IN")}
                   </span>{" "}
                   {resultLabel}
@@ -224,7 +224,7 @@ export default function App() {
                     <span>
                       {" "}
                       for{" "}
-                      <span className="font-medium text-slate-800">
+                      <span className="font-medium text-[#111827]">
                         &ldquo;{response.query.trim()}&rdquo;
                       </span>
                     </span>
@@ -232,7 +232,7 @@ export default function App() {
                 </p>
 
                 {!isErrorState && (
-                  <span className="shrink-0 font-mono text-[11px] tabular-nums text-slate-500">
+                  <span className="shrink-0 font-mono text-xs tabular-nums text-[#647084]">
                     {response.executionTimeMs.toFixed(1)} ms
                   </span>
                 )}

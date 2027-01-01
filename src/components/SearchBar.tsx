@@ -99,9 +99,9 @@ export function SearchBar({
   return (
     <div
       ref={containerRef}
-      className="sticky top-0 z-20 border-b border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+      className="sticky top-0 z-20 border-b border-[rgba(17,24,39,0.08)] bg-white shadow-[0_1px_2px_rgba(17,24,39,0.04)]"
     >
-      <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 py-3 sm:px-6 lg:px-8">
         <form
           role="search"
           aria-label="Search Indian companies"
@@ -109,16 +109,16 @@ export function SearchBar({
           className="flex items-stretch gap-2"
         >
           <div className="relative flex min-w-0 flex-1 items-center">
-            <span className="pointer-events-none absolute left-3.5 flex items-center text-slate-500">
+            <span className="pointer-events-none absolute left-4 flex items-center text-[#647084]">
               {isSearching ? (
                 <Loader2
-                  size={18}
-                  strokeWidth={2}
-                  className="animate-spin text-blue-700"
+                  size={16}
+                  strokeWidth={1.5}
+                  className="animate-spin text-[#1b365d]"
                   aria-hidden="true"
                 />
               ) : (
-                <Search size={18} strokeWidth={2} aria-hidden="true" />
+                <Search size={16} strokeWidth={1.5} aria-hidden="true" />
               )}
             </span>
 
@@ -134,8 +134,8 @@ export function SearchBar({
               spellCheck={false}
               aria-label="Search by company name, former name, CIN, or LLPIN"
               aria-describedby="company-search-helper"
-              placeholder="Search company name, former name, CIN, or LLPIN..."
-              className="h-12 w-full min-w-0 rounded-xl border border-slate-300 bg-white pl-10 pr-12 text-[15px] text-slate-950 placeholder:text-slate-500 transition-colors hover:border-slate-400 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-700/20 sm:pr-14"
+              placeholder="Name, former name, CIN, or LLPIN"
+              className="h-12 w-full min-w-0 rounded-lg border border-[rgba(17,24,39,0.14)] bg-white pl-10 pr-12 text-sm text-[#111827] placeholder:text-[#647084] transition-colors hover:border-[rgba(17,24,39,0.24)] focus:border-[#1b365d] focus:outline-none focus:ring-2 focus:ring-[#1b365d]/15 sm:pr-14"
             />
 
             {value.length > 0 ? (
@@ -146,15 +146,15 @@ export function SearchBar({
                   resolvedInputRef.current?.focus();
                 }}
                 aria-label="Clear search query"
-                className="absolute right-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-700"
+                className="absolute right-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-[#647084] transition-colors hover:bg-[#eceff2] hover:text-[#111827] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#1b365d]"
               >
-                <X size={17} strokeWidth={2} aria-hidden="true" />
+                <X size={16} strokeWidth={1.5} aria-hidden="true" />
               </button>
             ) : (
               <kbd
                 aria-hidden="true"
                 title="Press / to focus search"
-                className="pointer-events-none absolute right-3 hidden select-none items-center rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-500 sm:inline-flex"
+                className="pointer-events-none absolute right-3 hidden h-6 min-w-6 select-none items-center justify-center rounded border border-[rgba(17,24,39,0.12)] bg-[#f4f5f7] px-1.5 font-mono text-xs font-normal text-[#647084] sm:inline-flex"
               >
                 /
               </kbd>
@@ -172,12 +172,12 @@ export function SearchBar({
                 ? `Open filters (${activeFilterCount} active)`
                 : "Open filters"
             }
-            className="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 lg:hidden"
+            className="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[rgba(17,24,39,0.14)] bg-white px-4 text-sm font-medium text-[#111827] transition-colors hover:bg-[#eceff2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b365d] lg:hidden"
           >
-            <SlidersHorizontal size={16} strokeWidth={2} aria-hidden="true" />
+            <SlidersHorizontal size={16} strokeWidth={1.5} aria-hidden="true" />
             <span>Filter</span>
             {activeFilterCount > 0 && (
-              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#1E3A5F] px-1.5 text-[11px] font-semibold tabular-nums text-white">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded bg-[#1b365d] px-1 font-mono text-xs font-medium tabular-nums text-white">
                 {activeFilterCount}
               </span>
             )}
@@ -186,7 +186,7 @@ export function SearchBar({
 
         <p
           id="company-search-helper"
-          className="mt-1.5 text-xs text-slate-600"
+          className="mt-2 text-xs text-[#647084]"
         >
           Search by company name, former name, CIN, or LLPIN.
         </p>
@@ -195,35 +195,35 @@ export function SearchBar({
           <div
             role="status"
             aria-live="polite"
-            className="mt-2.5 flex flex-col gap-1.5"
+            className="mt-3 flex flex-col gap-2"
           >
             {visibleWarnings.map((warning, idx) => {
               const isAmber = AMBER_WARNING_CODES.has(warning.code);
               return (
                 <div
                   key={`${warning.code}-${idx}`}
-                  className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-xs leading-relaxed ${
+                  className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-xs leading-4 ${
                     isAmber
-                      ? "border-amber-200 bg-amber-50 text-amber-900"
-                      : "border-slate-200 bg-slate-50 text-slate-700"
+                      ? "border-amber-200/80 bg-amber-50/70 text-amber-900"
+                      : "border-[rgba(17,24,39,0.08)] bg-[#f4f5f7] text-[#4b5565]"
                   }`}
                 >
                   {isAmber ? (
                     <AlertCircle
-                      size={14}
-                      strokeWidth={2}
-                      className="mt-0.5 shrink-0 text-amber-700"
+                      size={16}
+                      strokeWidth={1.5}
+                      className="shrink-0 text-amber-700"
                       aria-hidden="true"
                     />
                   ) : (
                     <Info
-                      size={14}
-                      strokeWidth={2}
-                      className="mt-0.5 shrink-0 text-slate-500"
+                      size={16}
+                      strokeWidth={1.5}
+                      className="shrink-0 text-[#647084]"
                       aria-hidden="true"
                     />
                   )}
-                  <span className="min-w-0 break-words">{warning.message}</span>
+                  <span className="min-w-0 break-words leading-4">{warning.message}</span>
                 </div>
               );
             })}

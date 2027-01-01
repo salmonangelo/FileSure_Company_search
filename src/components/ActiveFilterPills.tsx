@@ -151,14 +151,18 @@ export function ActiveFilterPills({
           type="button"
           onClick={pill.onRemove}
           aria-label={`Remove filter: ${pill.valueLabel}`}
-          className="inline-flex min-h-[32px] max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-800 shadow-2xs transition-colors hover:border-[#1D4ED8]/60 hover:bg-blue-50/70 hover:text-[#1E3A5F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-1"
+          className="inline-flex h-8 max-w-full cursor-pointer items-center gap-1.5 rounded-md border border-[rgba(17,24,39,0.12)] bg-white px-3 text-xs font-medium text-[#111827] shadow-[0_1px_2px_rgba(17,24,39,0.03)] transition-colors hover:border-[#1b365d]/40 hover:bg-[#eef2f7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b365d] focus-visible:ring-offset-1"
         >
-          <span className="shrink-0 text-slate-500">{pill.category}:</span>
-          <span className="truncate font-semibold text-slate-900">
+          <span className="shrink-0 font-normal text-[#647084]">
+            {pill.category}:
+          </span>
+          <span className="truncate font-medium text-[#111827]">
             {pill.valueLabel}
           </span>
           <X
-            className="h-3.5 w-3.5 shrink-0 text-slate-500"
+            size={14}
+            strokeWidth={1.5}
+            className="shrink-0 text-[#647084]"
             aria-hidden="true"
           />
         </button>
@@ -168,7 +172,7 @@ export function ActiveFilterPills({
         <button
           type="button"
           onClick={onClearAll}
-          className="inline-flex min-h-[32px] cursor-pointer items-center rounded-md px-2 text-xs font-semibold text-[#1D4ED8] transition-colors hover:bg-blue-50 hover:text-[#1E3A5F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-1"
+          className="inline-flex h-8 cursor-pointer items-center rounded-md px-2 text-xs font-medium text-[#1b365d] transition-colors hover:bg-[#eef2f7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b365d] focus-visible:ring-offset-1"
         >
           Clear all
         </button>

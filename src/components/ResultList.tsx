@@ -16,7 +16,7 @@ export function ResultList({
 }: ResultListProps) {
   return (
     <div>
-      <ol aria-label="Search results" className="space-y-3">
+      <ol aria-label="Search results" className="animate-fade-rise space-y-3">
         {results.map((result) => (
           <li key={result.company.cin} className="min-w-0">
             <ResultCard
@@ -29,7 +29,7 @@ export function ResultList({
       </ol>
 
       {totalCount > results.length && (
-        <p className="mt-4 text-center text-xs text-slate-600 tabular-nums">
+        <p className="mt-4 text-center text-xs tabular-nums text-[#647084]">
           Showing top {results.length.toLocaleString("en-IN")} of{" "}
           {totalCount.toLocaleString("en-IN")} matches. Refine your query or
           apply filters to narrow further.
